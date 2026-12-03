@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complaint Procedures | KIM LTD</title>
+<link rel="icon" href="assets/logo-k.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   DESIGN TOKENS — values taken from the live site (Radcliffe 2 theme)
+   ===================================================================== */
+:root {
+  --bg:            #ffffff;   /* page background */
+  --text:          #222222;   /* all body text */
+  --button-bg:     #32373c;   /* pill buttons */
+  --topbar:        #222222;   /* 9px bar at the very top */
+  --rule:          #808080;   /* horizontal separators */
+  --footer-line:   #dddddd;   /* lines around the footer info bar */
+  --font-body:     var(--font-modern);   /* one font for the whole page */
+  --font-heading:  var(--font-modern);
+  --page-width:    1536px;    /* shared container width */
+  --page-gutter:   44px;      /* shared left/right edge */
+  --font-modern:   "Plus Jakarta Sans", "Segoe UI", sans-serif;   /* new hero + cards */
+}
+
+/* ============================ Base ============================ */
+* { box-sizing: border-box; }
+html { font-size: 10px; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.8;            /* 36px */
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; vertical-align: middle; }
+p { margin: 0 0 36px; }
+strong { font-weight: 700; }
+.uppercase { text-transform: uppercase; }
+
+/* WordPress-style emoji images (Twemoji) */
+img.emoji {
+  display: inline !important;
+  height: 1em !important; width: 1em !important;
+  margin: 0 .07em !important;
+  vertical-align: -0.1em !important;
+  border: none !important; box-shadow: none !important;
+  background: none !important; padding: 0 !important;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--text);
+  margin: 0 0 18px;
+}
+h2 { font-size: 30px; line-height: 36px; }
+h3 { font-size: 25px; line-height: 36px; }
+h4 { font-size: 20px; line-height: 36px; }
+
+/* ============================ Global nav (Apple-style) ============================ */
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 72px; }            /* anchors land below the sticky bar */
+.global-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255, 255, 255, .72);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+          backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, .08);
+  font-family: var(--font-modern);
+}
+.nav-inner {
+  max-width: 1536px; height: 60px; margin: 0 auto; padding: 0 44px;
+  display: flex; align-items: center; gap: 32px;
+}
+.brand { display: flex; align-items: center; gap: 12px; color: #1d1d1f; text-decoration: none; }
+.brand:hover { text-decoration: none; }
+.brand img { height: 48px; width: auto; }   /* K logo with its tagline */
+.brand-name { font-size: 17px; font-weight: 400; letter-spacing: -0.01em; color: #0b1633; white-space: nowrap; }
+.brand-full { font-weight: 400; color: #6e6e73; margin-left: 4px; }
+.nav-links { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; gap: 30px; }
+.nav-links a { font-size: 14px; line-height: 1; color: #1d1d1f; opacity: .8; transition: opacity .2s; white-space: nowrap; }
+@media (max-width: 1240px) { .brand-full { display: none; } }          /* make room for the menu */
+@media (max-width: 1000px) { .nav-inner { gap: 20px; } .nav-links { gap: 18px; } }
+.nav-links a:hover { opacity: 1; text-decoration: none; }
+.nav-cta {
+  font-size: 14px; font-weight: 600; line-height: 1;
+  color: #fff; background: #0b4fd6;
+  padding: 9px 16px; border-radius: 980px;
+}
+.nav-cta:hover { background: #0942b5; text-decoration: none; }
+
+/* ============================ Content column ============================ */
+.entry-content {
+  max-width: var(--page-width); margin: 0 auto;
+  padding: 0 var(--page-gutter);      /* same left edge and width as the hero and cards */
+}
+
+/* Pill button (Contact Us) */
+.button {
+  display: inline-block;
+  background: var(--button-bg);
+  color: #fff;
+  border: 0;
+  border-radius: 9999px;
+  padding: calc(.667em + 2px) calc(1.333em + 2px);
+  font: inherit;
+  font-size: 20px; line-height: 36px;
+  text-align: center;
+  cursor: pointer;
+}
+.button:hover { text-decoration: none; }
+
+/* Separators */
+hr {
+  height: 1px;
+  background: #ccc;
+  border: 0;
+  border-top: 2px solid var(--rule);
+  margin: 10px 0 32px;
+}
+
+/* Complaint procedures */
+.small { font-size: 14px; line-height: 1.8; margin-bottom: 25.2px; }
+.alignleft { float: left; margin: .5em 1em .5em 0; }
+.alignleft img { display: block; width: 300px; }
+
+/* ============================ CONTACT (Apple-style) ============================ */
+.contact-section { font-family: var(--font-modern); margin: 96px 0 96px; }
+.contact-head { margin-bottom: 40px; }
+.contact-section .section-title {
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(24px, 2vw, 30px); line-height: 1.25; letter-spacing: -0.015em;
+  color: #0b1633; margin: 0 0 10px;
+}
+.contact-head p { font-size: 17px; line-height: 1.7; color: #6e6e73; margin: 0; }
+
+.contact-cols { display: grid; grid-template-columns: 320px 1fr; gap: 64px; align-items: start; }
+.contact-details { display: flex; flex-direction: column; gap: 26px; }
+.detail { display: flex; flex-direction: column; gap: 4px; }
+.detail-label {
+  font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #86868b;
+}
+.detail a, .detail p { font-size: 17px; line-height: 1.6; color: #1d1d1f; margin: 0; }
+.detail a { color: #0b4fd6; }
+
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-size: 14px; font-weight: 600; color: #1d1d1f; }
+.field input, .field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: var(--font-modern); font-size: 17px; line-height: 1.5;
+  color: #1d1d1f; background: #f5f5f7;
+  border: 1px solid transparent; border-radius: 12px;
+  transition: border-color .2s, background .2s;
+}
+.field textarea { resize: vertical; min-height: 150px; }
+.field input::placeholder, .field textarea::placeholder { color: #a1a1a6; }
+.field input:focus, .field textarea:focus {
+  outline: none; background: #fff; border-color: #0b4fd6;
+  box-shadow: 0 0 0 3px rgba(11, 79, 214, .12);
+}
+.btn-send {
+  align-self: flex-start;
+  padding: 14px 32px;
+  font-family: var(--font-modern); font-size: 17px; font-weight: 600;
+  color: #fff; background: #0b4fd6;
+  border: 0; border-radius: 980px; cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.btn-send:hover { background: #0942b5; transform: translateY(-1px); }
+.form-note { font-size: 13px; color: #86868b; margin: 0; }
+.form-thanks { display: none; grid-column: 1 / -1; font-size: 19px; font-weight: 600; color: #0b4fd6; }
+
+@media (max-width: 860px) {
+  .contact-section { margin: 64px 0; }
+  .contact-cols { grid-template-columns: 1fr; gap: 36px; }
+  .field-row { grid-template-columns: 1fr; }
+  .btn-send { align-self: stretch; text-align: center; }
+}
+
+/* ============================ Contact info bar ============================ */
+.contact-info-area {
+  border-top: 1px solid var(--footer-line);
+  padding: 18px max(var(--page-gutter), calc((100% - var(--page-width)) / 2 + var(--page-gutter))) 8px;
+  font-size: 16px; line-height: 1.8;
+  text-align: left;
+}
+.contact-info-area > span { display: inline-block; padding: 0 20px 9px 0; }
+.contact-info-area .icon {
+  width: 16px; height: 16px;
+  fill: var(--text);
+  position: relative; top: -1px;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.site-footer { border-top: 1px solid var(--footer-line); min-height: 36px; }
+
+/* ============================ HERO (new design) ============================ */
+.hero {
+  --navy: #0b1633;
+  --blue: #0b4fd6;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f6f7f9 0%, #ffffff 100%);
+  font-family: var(--font-modern);
+  color: var(--navy);
+  min-height: 570px;
+  display: flex; align-items: center;
+}
+.hero-photo {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 46%;
+  background: url("assets/hero-meeting.jpg") center / cover no-repeat;
+  /* soft fade into the white on the left edge */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+}
+.hero-inner { position: relative; width: 100%; max-width: 1536px; margin: 0 auto; padding: 72px 44px; }
+.hero-text { max-width: min(780px, 52vw); }
+.hero-title {
+  font-family: var(--font-modern);
+  font-style: normal; font-weight: 800;
+  font-size: clamp(36px, 4.3vw, 74px); line-height: 1.1;
+  white-space: nowrap;          /* one line on desktop, like the mockup */
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin: 0 0 36px;
+}
+.hero-lead { font-size: 21px; line-height: 1.5; max-width: 600px; margin: 0 0 44px; color: #1c2438; }
+.hero-services {
+  list-style: none; padding: 0; margin: 0 0 56px;
+  display: flex; flex-wrap: nowrap; align-items: center;   /* always one line on desktop */
+  font-size: clamp(14px, 1.35vw, 20px); line-height: 1.3; color: var(--navy);
+}
+.hero-services li { display: flex; align-items: center; gap: .6em; white-space: nowrap; }
+.hero-services li + li::before {
+  content: ""; width: 1px; height: 1.1em; background: #c9ced8; margin: 0 clamp(10px, 1.4vw, 22px);
+}
+.hero-services svg { width: 1.4em; height: 1.4em; flex: none; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 26px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 280px; padding: 18px 38px;
+  font-family: var(--font-modern); font-size: 20px; font-weight: 600; line-height: 1.5;
+  border-radius: 6px; border: 2px solid var(--blue);
+  text-decoration: none; transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn-primary { background: var(--blue); color: #fff; box-shadow: 0 8px 18px rgba(11, 79, 214, .25); }
+.btn-outline { background: #fff; color: var(--blue); }
+
+/* ============================ VALUE CARDS ============================ */
+.value-cards .section-title {
+  grid-column: 1 / -1;               /* spans all three cards */
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(24px, 2vw, 30px); line-height: 1.25; letter-spacing: -0.015em;
+  color: #0b1633; text-align: left;
+  margin: 0 0 6px;
+}
+.value-cards {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+  max-width: 1536px; margin: 0 auto; padding: 48px 44px 64px;
+  font-family: var(--font-modern);
+}
+.card {
+  display: flex; gap: 22px; align-items: flex-start;
+  padding: 54px 24px 60px;
+  background: #fff;
+  border: 1px solid #eceef2; border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(15, 30, 70, .04);
+}
+.card-icon {
+  flex: none; width: 118px; height: 124px; border-radius: 50%;
+  background: #eef3fd;
+  display: flex; align-items: center; justify-content: center;
+}
+.card-icon svg { width: 62px; height: 62px; fill: none; stroke: #1649c9; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 {
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(20px, 1.6vw, 24px); line-height: 1.3; letter-spacing: -0.01em; color: #0b1633;
+  margin: 14px 0 18px;
+}
+.card-bar { display: block; width: 46px; height: 4px; border-radius: 2px; background: #1649c9; margin-bottom: 26px; }
+.card p { font-size: 17px; line-height: 1.9; color: #1c2438; margin: 0; }
+
+/* keep the photo clear of the text on mid-size screens */
+@media (max-width: 1500px) { .hero-photo { width: 40%; } }
+@media (max-width: 1000px) { .hero-photo { width: 36%; } }
+@media (max-width: 1100px) {
+  .value-cards { grid-template-columns: 1fr; max-width: 720px; }
+}
+@media (max-width: 860px) {
+  :root { --page-gutter: 20px; }
+  .nav-inner { padding: 0 20px; gap: 16px; }
+  .nav-links { display: none; }
+  .brand-full { display: none; }   /* phones: show just KIM & Co */
+  .nav-cta { margin-left: auto; font-size: 13px; padding: 8px 14px; }
+  .hero { flex-direction: column; min-height: 0; }
+  .hero-photo {
+    position: relative; width: 100%; height: 300px;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  }
+  .hero-inner { padding: 32px 20px 48px; }
+  .hero-title { white-space: normal; }
+  .hero-text { max-width: none; }
+  .hero-lead, .hero-services { font-size: 18px; }
+  .hero-services { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .hero-services li + li::before { display: none; }
+  .btn { min-width: 0; flex: 1 1 100%; }
+  .value-cards { padding: 24px 20px 48px; }
+  .card { padding: 28px 20px; gap: 18px; }
+  .card-icon { width: 80px; height: 84px; }
+  .card-icon svg { width: 44px; height: 44px; }
+}
+
+/* ============================ SERVICES ============================ */
+.services { font-family: var(--font-modern); padding: 80px 0 64px; }   /* more room above the section title */
+.services .section-title {
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(24px, 2vw, 30px); line-height: 1.25; letter-spacing: -0.015em;
+  color: #0b1633; margin: 0 0 10px;
+}
+.section-intro {                       /* one line on desktop: text shrinks slightly to fit */
+  font-size: min(17px, calc((100vw - 96px) / 79)); white-space: nowrap;
+  line-height: 1.8; color: #1c2438; margin: 0 0 32px;
+}
+@media (max-width: 1100px) { .section-intro { font-size: 15px; white-space: normal; } }
+.service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.service-card {
+  display: flex; flex-direction: column;
+  padding: 32px 28px 28px;
+  background: #fff; border: 1px solid #eceef2; border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(15, 30, 70, .04);
+}
+.service-icon {
+  width: 56px; height: 56px; border-radius: 50%; background: #eef3fd;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+}
+.service-icon svg { width: 28px; height: 28px; }
+.service-card h3 {
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(20px, 1.6vw, 24px); line-height: 1.3; color: #0b1633; margin: 0 0 12px;
+}
+.service-desc { font-size: 16px; line-height: 1.75; color: #1c2438; margin: 0 0 24px; flex: 1; }
+.case-label {
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: #6b7385; margin: 0 0 10px;
+}
+.logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+.logo-tile {
+  height: 64px; padding: 8px;
+  background: #fff; border: 1px solid #eceef2; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.case-link { font-size: 15px; font-weight: 600; color: #0b4fd6; align-self: flex-start; }
+.case-link:hover { text-decoration: none; }
+.case-link span { display: inline-block; transition: transform .15s; }
+.case-link:hover span { transform: translateX(3px); }
+
+@media (max-width: 1280px) { .service-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px)  { .service-grid { grid-template-columns: 1fr; } }
+
+/* ============================ COMPLAINTS (Apple-style, collapsible) ============================ */
+/* (complaints styles are used by complaints.html, which shares this stylesheet) */
+.complaints-section { font-family: var(--font-modern); }
+.complaints-section .section-title {
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(24px, 2vw, 30px); line-height: 1.25; letter-spacing: -0.015em;
+  color: #0b1633; margin: 0 0 14px;
+}
+.complaints-lead { font-size: 17px; line-height: 1.7; color: #6e6e73; margin: 0 0 12px; }
+.complaints-lead + .complaints-lead { margin-bottom: 20px; }
+.complaints-contact { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: #6e6e73; margin-bottom: 36px; }
+.complaints-contact a { color: #0b4fd6; }
+
+.steps { border-top: 1px solid #e2e2e7; }   /* full container width */
+.step { border-bottom: 1px solid #e2e2e7; }
+.step summary {
+  display: flex; align-items: baseline; gap: 16px;
+  padding: 18px 40px 18px 0; position: relative;
+  cursor: pointer; list-style: none;
+  font-size: 17px; color: #1d1d1f;
+}
+.step summary::-webkit-details-marker { display: none; }
+.step summary::after {
+  content: ""; position: absolute; right: 6px; top: 50%;
+  width: 9px; height: 9px; margin-top: -6px;
+  border-right: 1.8px solid #86868b; border-bottom: 1.8px solid #86868b;
+  transform: rotate(45deg); transition: transform .25s;
+}
+.step[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.step summary:hover .step-title { color: #0b4fd6; }
+.step-no { flex: none; width: 62px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #86868b; }
+.step-title { font-weight: 600; }
+.step-body { padding: 0 40px 22px 78px; }
+.step-body p { font-size: 15px; line-height: 1.75; color: #6e6e73; margin: 0 0 12px; }
+.step-body p:last-child { margin-bottom: 0; }
+.step-body a { color: #0b4fd6; }
+
+
+@media (max-width: 700px) {
+  .step summary { flex-direction: column; gap: 2px; }
+  .step-body { padding-left: 0; }
+}
+
+/* ============================ Small screens ============================ */
+@media (max-width: 767px) {
+  .contact-info-label { position: absolute; left: -999999em; }
+}
+@media (max-width: 599px) {
+}
+</style>
+<style>
+/* ---------- Complaints page ---------- */
+.nav-links a[aria-current="page"] { opacity: 1; font-weight: 600; }
+.cp-hero { background: #f5f5f7; font-family: var(--font-modern); }
+.cp-wrap { max-width: var(--page-width); margin: 0 auto; padding-left: var(--page-gutter); padding-right: var(--page-gutter); }
+.cp-hero .cp-wrap { padding-top: 56px; padding-bottom: 64px; }
+.cp-back { display: inline-block; margin-bottom: 36px; font-size: 15px; font-weight: 600; color: #0b4fd6; }
+.cp-title { font-family: var(--font-modern); font-style: normal; font-weight: 800; font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.1; letter-spacing: -0.02em; color: #0b1633; margin: 0 0 20px; }
+.cp-lead { font-size: 19px; line-height: 1.6; color: #6e6e73; max-width: 860px; margin: 0 0 10px; }
+
+.cp-contact { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.cp-contact a {
+  display: flex; flex-direction: column; gap: 2px; min-width: 240px;
+  padding: 16px 22px; background: #fff; border: 1px solid #e2e2e7; border-radius: 14px;
+  color: #1d1d1f; transition: border-color .2s, box-shadow .2s;
+}
+.cp-contact a:hover { text-decoration: none; border-color: #0b4fd6; box-shadow: 0 6px 18px rgba(11,79,214,.08); }
+.cp-contact span { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #86868b; }
+.cp-contact strong { font-size: 18px; font-weight: 600; color: #0b4fd6; }
+
+.cp-body { font-family: var(--font-modern); }
+.cp-body .cp-wrap { padding-top: 64px; padding-bottom: 120px; }
+.cp-h2 { font-family: var(--font-modern); font-style: normal; font-weight: 700; font-size: clamp(22px, 1.8vw, 26px);
+  letter-spacing: -0.015em; color: #0b1633; margin: 0 0 20px; }
+.cp-glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 64px; }
+.cp-glance div { background: #f5f5f7; border-radius: 18px; padding: 26px 28px; }
+.cp-glance b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #0b1633; margin-bottom: 6px; }
+.cp-glance p { font-size: 15px; line-height: 1.6; color: #6e6e73; margin: 0; }
+@media (max-width: 860px) {
+  .cp-glance { grid-template-columns: 1fr; }
+  .cp-contact a { min-width: 0; flex: 1 1 100%; }
+}
+</style>
+</head>
+<body>
+<nav class="global-nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="KIM &amp; Co home">
+      <img src="assets/logo-kim-co.png" alt="KIM &amp; Co">
+      <span class="brand-name">KIM &amp; Co<span class="brand-full"> Commercial Catering Strategy</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="community-sport.html">Community &amp; Sport</a></li>
+      <li><a href="complaints.html" aria-current="page">Complaints</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="contact.html">Book a Consultation</a>
+  </div>
+</nav>
+
+<header class="cp-hero">
+  <div class="cp-wrap">
+    <a class="cp-back" href="index.html">← Back to home</a>
+    <h1 class="cp-title">Complaint Procedures</h1>
+      <p class="cp-lead">We are committed to providing a high standard of service. However, if something goes wrong, we welcome the opportunity to investigate your concerns and put things right.</p>
+      <p class="cp-lead">If you are unhappy with any aspect of our service, please contact us and we will handle your complaint fairly and professionally.</p>
+    <div class="cp-contact">
+      <a href="tel:+442030113023"><span>Call us</span><strong>020 3011 3023</strong></a>
+      <a href="mailto:info@kimltd.info"><span>Email us</span><strong>info@kimltd.info</strong></a>
+    </div>
+  </div>
+</header>
+
+<main class="cp-body complaints-section">
+  <div class="cp-wrap">
+    <h2 class="cp-h2">Key timeframes</h2>
+    <div class="cp-glance">
+      <div><b>5 business days</b><p>We acknowledge your complaint and confirm who is handling it.</p></div>
+      <div><b>2 weeks</b><p>Where possible, we aim to give you a substantive written response.</p></div>
+      <div><b>8 weeks</b><p>Eligible energy complaints can be referred to the Energy Ombudsman.</p></div>
+    </div>
+
+    <h2 class="cp-h2">How we handle your complaint</h2>
+<div class="steps">
+      <details class="step">
+        <summary><span class="step-no">Step 1</span><span class="step-title">What counts as a complaint</span></summary>
+        <div class="step-body">
+          <p>A complaint is any expression of dissatisfaction about the service provided by KIM LTD – Kelvince International Marketing Ltd. Complaints can be made in writing, by email, by telephone or through our website. Please provide as much information as possible about the issue, including the outcome you would like us to consider.</p>
+
+        </div>
+      </details>
+      <details class="step">
+        <summary><span class="step-no">Step 2</span><span class="step-title">Acknowledgement within five business days</span></summary>
+        <div class="step-body">
+          <p>We will acknowledge your complaint within five business days of receiving it and confirm who will be responsible for handling your complaint.</p>
+
+        </div>
+      </details>
+      <details class="step">
+        <summary><span class="step-no">Step 3</span><span class="step-title">Our investigation and response</span></summary>
+        <div class="step-body">
+          <p>We will investigate your complaint and provide a written response as soon as reasonably practicable. Where possible, we aim to provide a substantive response within two weeks of receiving your complaint. If we need additional information or more time to investigate the matter, we will explain this to you and provide an update on the progress of your complaint.</p>
+
+        </div>
+      </details>
+      <details class="step">
+        <summary><span class="step-no">Step 4</span><span class="step-title">Escalating your complaint</span></summary>
+        <div class="step-body">
+          <p>If you are not satisfied with our response, you may ask us to review the matter further. We will consider any additional information or evidence you provide and, where appropriate, escalate the complaint to senior management.</p>
+          <p><strong>Contact Senior Management</strong><br>Tel: <a href="tel:+442030113023">020 3011 3023</a><br>Email: <a href="mailto:info@kimltd.info">info@kimltd.info</a><br>Address: KIM LTD Business Design Centre 52 Upper St, London N1 0QH</p>
+
+        </div>
+      </details>
+      <details class="step">
+        <summary><span class="step-no">Step 5</span><span class="step-title">Our final response</span></summary>
+        <div class="step-body">
+          <p>We aim to resolve complaints as quickly as possible. Where a complaint remains unresolved, we will provide a final response within the applicable complaint handling timeframe. Where applicable, this may include a final response, proposed resolution or other appropriate outcome.</p>
+
+        </div>
+      </details>
+      <details class="step">
+        <summary><span class="step-no">Step 6</span><span class="step-title">External Dispute Resolution</span></summary>
+        <div class="step-body">
+          <p>Where applicable, and where the relevant service falls within the scope of an approved alternative dispute resolution scheme, you may have the right to refer your complaint to the relevant independent dispute resolution service. For eligible energy-related complaints, this may include the Energy Ombudsman. For eligible energy complaints, you may generally be able to refer your complaint to the Energy Ombudsman where your complaint has not been resolved within eight weeks, or where you have received a deadlock letter.</p>
+          <p><strong>Energy Ombudsman</strong><br>Website: <a href="https://www.energyombudsman.org/raise-dispute/with-energy" target="_blank" rel="noopener">https://www.energyombudsman.org/raise-dispute/with-energy</a><br>Telephone: <a href="tel:+443304401624">0330 440 1624</a><br>Email: <a href="mailto:enquiry@energyombudsman.org">enquiry@energyombudsman.org</a><br>Post: Energy Ombudsman, P.O. Box 966, Warrington, WA4 9DF</p>
+          <p>The Energy Ombudsman provides independent dispute resolution for eligible energy-related complaints. Further information about the complaints process and eligibility is available on their website.</p>
+
+        </div>
+      </details>
+    </div>
+  </div>
+</main>
+</body>
+</html>

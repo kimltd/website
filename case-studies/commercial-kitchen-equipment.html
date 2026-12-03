@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen Equipment – Case Studies | KIM LTD</title>
+<link rel="icon" href="../assets/logo-k.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   DESIGN TOKENS — values taken from the live site (Radcliffe 2 theme)
+   ===================================================================== */
+:root {
+  --bg:            #ffffff;   /* page background */
+  --text:          #222222;   /* all body text */
+  --button-bg:     #32373c;   /* pill buttons */
+  --topbar:        #222222;   /* 9px bar at the very top */
+  --rule:          #808080;   /* horizontal separators */
+  --footer-line:   #dddddd;   /* lines around the footer info bar */
+  --font-body:     var(--font-modern);   /* one font for the whole page */
+  --font-heading:  var(--font-modern);
+  --page-width:    1536px;    /* shared container width */
+  --page-gutter:   44px;      /* shared left/right edge */
+  --font-modern:   "Plus Jakarta Sans", "Segoe UI", sans-serif;   /* new hero + cards */
+}
+
+/* ============================ Base ============================ */
+* { box-sizing: border-box; }
+html { font-size: 10px; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.8;            /* 36px */
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; vertical-align: middle; }
+p { margin: 0 0 36px; }
+strong { font-weight: 700; }
+.uppercase { text-transform: uppercase; }
+
+/* WordPress-style emoji images (Twemoji) */
+img.emoji {
+  display: inline !important;
+  height: 1em !important; width: 1em !important;
+  margin: 0 .07em !important;
+  vertical-align: -0.1em !important;
+  border: none !important; box-shadow: none !important;
+  background: none !important; padding: 0 !important;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--text);
+  margin: 0 0 18px;
+}
+h2 { font-size: 30px; line-height: 36px; }
+h3 { font-size: 25px; line-height: 36px; }
+h4 { font-size: 20px; line-height: 36px; }
+
+/* ============================ Global nav (Apple-style) ============================ */
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 72px; }            /* anchors land below the sticky bar */
+.global-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255, 255, 255, .72);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+          backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, .08);
+  font-family: var(--font-modern);
+}
+.nav-inner {
+  max-width: 1536px; height: 60px; margin: 0 auto; padding: 0 44px;
+  display: flex; align-items: center; gap: 32px;
+}
+.brand { display: flex; align-items: center; gap: 12px; color: #1d1d1f; text-decoration: none; }
+.brand:hover { text-decoration: none; }
+.brand img { height: 48px; width: auto; }   /* K logo with its tagline */
+.brand-name { font-size: 17px; font-weight: 400; letter-spacing: -0.01em; color: #0b1633; white-space: nowrap; }
+.brand-full { font-weight: 400; color: #6e6e73; margin-left: 4px; }
+.nav-links { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; gap: 30px; }
+.nav-links a { font-size: 14px; line-height: 1; color: #1d1d1f; opacity: .8; transition: opacity .2s; white-space: nowrap; }
+@media (max-width: 1240px) { .brand-full { display: none; } }          /* make room for the menu */
+@media (max-width: 1000px) { .nav-inner { gap: 20px; } .nav-links { gap: 18px; } }
+.nav-links a:hover { opacity: 1; text-decoration: none; }
+.nav-cta {
+  font-size: 14px; font-weight: 600; line-height: 1;
+  color: #fff; background: #0b4fd6;
+  padding: 9px 16px; border-radius: 980px;
+}
+.nav-cta:hover { background: #0942b5; text-decoration: none; }
+
+/* ============================ Content column ============================ */
+.entry-content {
+  max-width: var(--page-width); margin: 0 auto;
+  padding: 0 var(--page-gutter);      /* same left edge and width as the hero and cards */
+}
+
+/* Pill button (Contact Us) */
+.button {
+  display: inline-block;
+  background: var(--button-bg);
+  color: #fff;
+  border: 0;
+  border-radius: 9999px;
+  padding: calc(.667em + 2px) calc(1.333em + 2px);
+  font: inherit;
+  font-size: 20px; line-height: 36px;
+  text-align: center;
+  cursor: pointer;
+}
+.button:hover { text-decoration: none; }
+
+/* Separators */
+hr {
+  height: 1px;
+  background: #ccc;
+  border: 0;
+  border-top: 2px solid var(--rule);
+  margin: 10px 0 32px;
+}
+
+/* Complaint procedures */
+.small { font-size: 14px; line-height: 1.8; margin-bottom: 25.2px; }
+.alignleft { float: left; margin: .5em 1em .5em 0; }
+.alignleft img { display: block; width: 300px; }
+
+/* ============================ CONTACT (Apple-style) ============================ */
+.contact-section { font-family: var(--font-modern); margin: 96px 0 96px; }
+.contact-head { margin-bottom: 40px; }
+.contact-section .section-title {
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(24px, 2vw, 30px); line-height: 1.25; letter-spacing: -0.015em;
+  color: #0b1633; margin: 0 0 10px;
+}
+.contact-head p { font-size: 17px; line-height: 1.7; color: #6e6e73; margin: 0; }
+
+.contact-cols { display: grid; grid-template-columns: 320px 1fr; gap: 64px; align-items: start; }
+.contact-details { display: flex; flex-direction: column; gap: 26px; }
+.detail { display: flex; flex-direction: column; gap: 4px; }
+.detail-label {
+  font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #86868b;
+}
+.detail a, .detail p { font-size: 17px; line-height: 1.6; color: #1d1d1f; margin: 0; }
+.detail a { color: #0b4fd6; }
+
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-size: 14px; font-weight: 600; color: #1d1d1f; }
+.field input, .field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: var(--font-modern); font-size: 17px; line-height: 1.5;
+  color: #1d1d1f; background: #f5f5f7;
+  border: 1px solid transparent; border-radius: 12px;
+  transition: border-color .2s, background .2s;
+}
+.field textarea { resize: vertical; min-height: 150px; }
+.field input::placeholder, .field textarea::placeholder { color: #a1a1a6; }
+.field input:focus, .field textarea:focus {
+  outline: none; background: #fff; border-color: #0b4fd6;
+  box-shadow: 0 0 0 3px rgba(11, 79, 214, .12);
+}
+.btn-send {
+  align-self: flex-start;
+  padding: 14px 32px;
+  font-family: var(--font-modern); font-size: 17px; font-weight: 600;
+  color: #fff; background: #0b4fd6;
+  border: 0; border-radius: 980px; cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.btn-send:hover { background: #0942b5; transform: translateY(-1px); }
+.form-note { font-size: 13px; color: #86868b; margin: 0; }
+.form-thanks { display: none; grid-column: 1 / -1; font-size: 19px; font-weight: 600; color: #0b4fd6; }
+
+@media (max-width: 860px) {
+  .contact-section { margin: 64px 0; }
+  .contact-cols { grid-template-columns: 1fr; gap: 36px; }
+  .field-row { grid-template-columns: 1fr; }
+  .btn-send { align-self: stretch; text-align: center; }
+}
+
+/* ============================ Contact info bar ============================ */
+.contact-info-area {
+  border-top: 1px solid var(--footer-line);
+  padding: 18px max(var(--page-gutter), calc((100% - var(--page-width)) / 2 + var(--page-gutter))) 8px;
+  font-size: 16px; line-height: 1.8;
+  text-align: left;
+}
+.contact-info-area > span { display: inline-block; padding: 0 20px 9px 0; }
+.contact-info-area .icon {
+  width: 16px; height: 16px;
+  fill: var(--text);
+  position: relative; top: -1px;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.site-footer { border-top: 1px solid var(--footer-line); min-height: 36px; }
+
+/* ============================ HERO (new design) ============================ */
+.hero {
+  --navy: #0b1633;
+  --blue: #0b4fd6;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f6f7f9 0%, #ffffff 100%);
+  font-family: var(--font-modern);
+  color: var(--navy);
+  min-height: 570px;
+  display: flex; align-items: center;
+}
+.hero-photo {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 46%;
+  background: url("assets/hero-meeting.jpg") center / cover no-repeat;
+  /* soft fade into the white on the left edge */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+}
+.hero-inner { position: relative; width: 100%; max-width: 1536px; margin: 0 auto; padding: 72px 44px; }
+.hero-text { max-width: min(780px, 52vw); }
+.hero-title {
+  font-family: var(--font-modern);
+  font-style: normal; font-weight: 800;
+  font-size: clamp(36px, 4.3vw, 74px); line-height: 1.1;
+  white-space: nowrap;          /* one line on desktop, like the mockup */
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin: 0 0 36px;
+}
+.hero-lead { font-size: 21px; line-height: 1.5; max-width: 600px; margin: 0 0 44px; color: #1c2438; }
+.hero-services {
+  list-style: none; padding: 0; margin: 0 0 56px;
+  display: flex; flex-wrap: nowrap; align-items: center;   /* always one line on desktop */
+  font-size: clamp(14px, 1.35vw, 20px); line-height: 1.3; color: var(--navy);
+}
+.hero-services li { display: flex; align-items: center; gap: .6em; white-space: nowrap; }
+.hero-services li + li::before {
+  content: ""; width: 1px; height: 1.1em; background: #c9ced8; margin: 0 clamp(10px, 1.4vw, 22px);
+}
+.hero-services svg { width: 1.4em; height: 1.4em; flex: none; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 26px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 280px; padding: 18px 38px;
+  font-family: var(--font-modern); font-size: 20px; font-weight: 600; line-height: 1.5;
+  border-radius: 6px; border: 2px solid var(--blue);
+  text-decoration: none; transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn-primary { background: var(--blue); color: #fff; box-shadow: 0 8px 18px rgba(11, 79, 214, .25); }
+.btn-outline { background: #fff; color: var(--blue); }
+
+/* ============================ VALUE CARDS ============================ */
+.value-cards .section-title {
+  grid-column: 1 / -1;               /* spans all three cards */
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(24px, 2vw, 30px); line-height: 1.25; letter-spacing: -0.015em;
+  color: #0b1633; text-align: left;
+  margin: 0 0 6px;
+}
+.value-cards {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+  max-width: 1536px; margin: 0 auto; padding: 48px 44px 64px;
+  font-family: var(--font-modern);
+}
+.card {
+  display: flex; gap: 22px; align-items: flex-start;
+  padding: 54px 24px 60px;
+  background: #fff;
+  border: 1px solid #eceef2; border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(15, 30, 70, .04);
+}
+.card-icon {
+  flex: none; width: 118px; height: 124px; border-radius: 50%;
+  background: #eef3fd;
+  display: flex; align-items: center; justify-content: center;
+}
+.card-icon svg { width: 62px; height: 62px; fill: none; stroke: #1649c9; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 {
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(20px, 1.6vw, 24px); line-height: 1.3; letter-spacing: -0.01em; color: #0b1633;
+  margin: 14px 0 18px;
+}
+.card-bar { display: block; width: 46px; height: 4px; border-radius: 2px; background: #1649c9; margin-bottom: 26px; }
+.card p { font-size: 17px; line-height: 1.9; color: #1c2438; margin: 0; }
+
+/* keep the photo clear of the text on mid-size screens */
+@media (max-width: 1500px) { .hero-photo { width: 40%; } }
+@media (max-width: 1000px) { .hero-photo { width: 36%; } }
+@media (max-width: 1100px) {
+  .value-cards { grid-template-columns: 1fr; max-width: 720px; }
+}
+@media (max-width: 860px) {
+  :root { --page-gutter: 20px; }
+  .nav-inner { padding: 0 20px; gap: 16px; }
+  .nav-links { display: none; }
+  .brand-full { display: none; }   /* phones: show just KIM & Co */
+  .nav-cta { margin-left: auto; font-size: 13px; padding: 8px 14px; }
+  .hero { flex-direction: column; min-height: 0; }
+  .hero-photo {
+    position: relative; width: 100%; height: 300px;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  }
+  .hero-inner { padding: 32px 20px 48px; }
+  .hero-title { white-space: normal; }
+  .hero-text { max-width: none; }
+  .hero-lead, .hero-services { font-size: 18px; }
+  .hero-services { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .hero-services li + li::before { display: none; }
+  .btn { min-width: 0; flex: 1 1 100%; }
+  .value-cards { padding: 24px 20px 48px; }
+  .card { padding: 28px 20px; gap: 18px; }
+  .card-icon { width: 80px; height: 84px; }
+  .card-icon svg { width: 44px; height: 44px; }
+}
+
+/* ============================ SERVICES ============================ */
+.services { font-family: var(--font-modern); padding: 80px 0 64px; }   /* more room above the section title */
+.services .section-title {
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(24px, 2vw, 30px); line-height: 1.25; letter-spacing: -0.015em;
+  color: #0b1633; margin: 0 0 10px;
+}
+.section-intro {                       /* one line on desktop: text shrinks slightly to fit */
+  font-size: min(17px, calc((100vw - 96px) / 79)); white-space: nowrap;
+  line-height: 1.8; color: #1c2438; margin: 0 0 32px;
+}
+@media (max-width: 1100px) { .section-intro { font-size: 15px; white-space: normal; } }
+.service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.service-card {
+  display: flex; flex-direction: column;
+  padding: 32px 28px 28px;
+  background: #fff; border: 1px solid #eceef2; border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(15, 30, 70, .04);
+}
+.service-icon {
+  width: 56px; height: 56px; border-radius: 50%; background: #eef3fd;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+}
+.service-icon svg { width: 28px; height: 28px; }
+.service-card h3 {
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(20px, 1.6vw, 24px); line-height: 1.3; color: #0b1633; margin: 0 0 12px;
+}
+.service-desc { font-size: 16px; line-height: 1.75; color: #1c2438; margin: 0 0 24px; flex: 1; }
+.case-label {
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: #6b7385; margin: 0 0 10px;
+}
+.logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+.logo-tile {
+  height: 64px; padding: 8px;
+  background: #fff; border: 1px solid #eceef2; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.case-link { font-size: 15px; font-weight: 600; color: #0b4fd6; align-self: flex-start; }
+.case-link:hover { text-decoration: none; }
+.case-link span { display: inline-block; transition: transform .15s; }
+.case-link:hover span { transform: translateX(3px); }
+
+@media (max-width: 1280px) { .service-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px)  { .service-grid { grid-template-columns: 1fr; } }
+
+/* ============================ COMPLAINTS (Apple-style, collapsible) ============================ */
+/* (complaints styles are used by complaints.html, which shares this stylesheet) */
+.complaints-section { font-family: var(--font-modern); }
+.complaints-section .section-title {
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(24px, 2vw, 30px); line-height: 1.25; letter-spacing: -0.015em;
+  color: #0b1633; margin: 0 0 14px;
+}
+.complaints-lead { font-size: 17px; line-height: 1.7; color: #6e6e73; margin: 0 0 12px; }
+.complaints-lead + .complaints-lead { margin-bottom: 20px; }
+.complaints-contact { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: #6e6e73; margin-bottom: 36px; }
+.complaints-contact a { color: #0b4fd6; }
+
+.steps { border-top: 1px solid #e2e2e7; }   /* full container width */
+.step { border-bottom: 1px solid #e2e2e7; }
+.step summary {
+  display: flex; align-items: baseline; gap: 16px;
+  padding: 18px 40px 18px 0; position: relative;
+  cursor: pointer; list-style: none;
+  font-size: 17px; color: #1d1d1f;
+}
+.step summary::-webkit-details-marker { display: none; }
+.step summary::after {
+  content: ""; position: absolute; right: 6px; top: 50%;
+  width: 9px; height: 9px; margin-top: -6px;
+  border-right: 1.8px solid #86868b; border-bottom: 1.8px solid #86868b;
+  transform: rotate(45deg); transition: transform .25s;
+}
+.step[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.step summary:hover .step-title { color: #0b4fd6; }
+.step-no { flex: none; width: 62px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #86868b; }
+.step-title { font-weight: 600; }
+.step-body { padding: 0 40px 22px 78px; }
+.step-body p { font-size: 15px; line-height: 1.75; color: #6e6e73; margin: 0 0 12px; }
+.step-body p:last-child { margin-bottom: 0; }
+.step-body a { color: #0b4fd6; }
+
+
+@media (max-width: 700px) {
+  .step summary { flex-direction: column; gap: 2px; }
+  .step-body { padding-left: 0; }
+}
+
+/* ============================ Small screens ============================ */
+@media (max-width: 767px) {
+  .contact-info-label { position: absolute; left: -999999em; }
+}
+@media (max-width: 599px) {
+}
+</style>
+<style>
+.cs-page { max-width: var(--page-width); margin: 0 auto; padding: 72px var(--page-gutter) 120px; font-family: var(--font-modern); }
+.cs-back { display: inline-block; margin-bottom: 40px; font-size: 15px; font-weight: 600; color: #0b4fd6; }
+.cs-eyebrow { margin: 40px 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #86868b; }
+.cs-title { font-family: var(--font-modern); font-style: normal; font-weight: 800; font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.1; letter-spacing: -0.02em; color: #0b1633; margin: 0 0 16px; }
+.cs-lead { font-size: 19px; line-height: 1.6; color: #6e6e73; margin: 0 0 48px; }
+.cs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 28px; }
+.cs-card { display: flex; flex-direction: column; }
+.cs-photo { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: #f5f5f7; margin-bottom: 18px; }
+.cs-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+.cs-card:hover .cs-photo img { transform: scale(1.03); }
+.cs-name { font-family: var(--font-modern); font-style: normal; font-weight: 700; font-size: 21px; line-height: 1.3; color: #1d1d1f; margin: 0 0 2px; }
+.cs-loc { font-size: 14px; color: #86868b; margin: 0 0 10px; }
+.cs-desc { font-size: 15px; line-height: 1.65; color: #6e6e73; margin: 0; }
+@media (max-width: 1100px) { .cs-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .cs-grid { grid-template-columns: 1fr; } }
+.cs-empty { border: 1px dashed #d5d9e2; border-radius: 16px; background: #f7f8fa; padding: 64px 32px; text-align: center;
+  font-size: 17px; color: #86868b; }
+</style>
+</head>
+<body>
+<nav class="global-nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html" aria-label="KIM &amp; Co home">
+      <img src="../assets/logo-kim-co.png" alt="KIM &amp; Co">
+      <span class="brand-name">KIM &amp; Co<span class="brand-full"> Commercial Catering Strategy</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#services">Services</a></li>
+      <li><a href="../community-sport.html">Community &amp; Sport</a></li>
+      <li><a href="../complaints.html">Complaints</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="../contact.html">Book a Consultation</a>
+  </div>
+</nav>
+
+<main class="cs-page">
+  <a class="cs-back" href="../index.html#services">← Back to services</a>
+  <h1 class="cs-title">Kitchen Equipment</h1>
+  <p class="cs-lead">Selected commercial kitchen projects across London and the UK, from high-output restaurants and fine dining to hotels, casinos and airport sites.</p>
+
+  <div class="cs-grid">
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/singapulah-london-1.jpg" alt="Singapulah" loading="lazy"></div>
+      <h2 class="cs-name">Singapulah</h2>
+      <p class="cs-loc">London</p>
+      <p class="cs-desc">Via Equip proudly designed and installed Singapulah’s All-Electric Kitchen, a cutting-edge setup that emphasizes sustainability and efficiency.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/mrs-chew-s-westfield-london-1.jpg" alt="Mrs Chew&#x27;s" loading="lazy"></div>
+      <h2 class="cs-name">Mrs Chew&#x27;s</h2>
+      <p class="cs-loc">Westfield London</p>
+      <p class="cs-desc">Via Equip has partnered with Mrs. Chew’s, a popular Chinese restaurant chain, to install kitchens for their high street and shopping center locations across the UK.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/wagamama-uk-1.jpg" alt="Wagamama" loading="lazy"></div>
+      <h2 class="cs-name">Wagamama</h2>
+      <p class="cs-loc">UK</p>
+      <p class="cs-desc">Via Equip is honored to collaborate with Wagamama in updating their kitchens across the UK with cutting-edge, all-electric systems.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/shan-shui-bicester-village-1.jpg" alt="Shan Shui" loading="lazy"></div>
+      <h2 class="cs-name">Shan Shui</h2>
+      <p class="cs-loc">Bicester Village</p>
+      <p class="cs-desc">Via Equip designed and created a high-efficiency kitchen that brings authentic Chinese flavors to life. This project delivers tailored kitchen solutions that support fine dining and sustainability.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/hippodrome-soho-1.jpg" alt="Hippodrome" loading="lazy"></div>
+      <h2 class="cs-name">Hippodrome</h2>
+      <p class="cs-loc">Soho</p>
+      <p class="cs-desc">Via Equip delivered a fully electric eco-friendly kitchen that meets all requirement for the Grade II listed building. Our expert team handed from custom kitchen design and installation to advanced ventilation solutions.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/din-tai-fung-selfridges-1.jpg" alt="Din Tai Fung" loading="lazy"></div>
+      <h2 class="cs-name">Din Tai Fung</h2>
+      <p class="cs-loc">Selfridges</p>
+      <p class="cs-desc">Via Equip has designed and installed that high-performance electric steamers for Din Tai Fung in Selfridges, London. These steamers reach boiling from cold in just 4 minutes, ensuring fast, efficient service to keep up with demand.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/hunan-london-1.jpg" alt="HUNAN" loading="lazy"></div>
+      <h2 class="cs-name">HUNAN</h2>
+      <p class="cs-loc">London</p>
+      <p class="cs-desc">Via Equip proudly designed and installed custom kitchen solutions for Hunan Restaurant, ensuring high-performance equipment tailored to meet the restaurant’s unique culinary demands.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/eat-tokyo-soho-1.jpg" alt="Eat Tokyo" loading="lazy"></div>
+      <h2 class="cs-name">Eat Tokyo</h2>
+      <p class="cs-loc">Soho</p>
+      <p class="cs-desc">Via Equip upgraded the kitchen for Eat Tokyo, renowned as one of London’s top destinations for authentic Japanese cuisine. Our tailored solutions ensure seamless operations to support their exceptional culinary offerings.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/7th-cat-empire-casino-london-1.jpg" alt="7th Cat" loading="lazy"></div>
+      <h2 class="cs-name">7th Cat</h2>
+      <p class="cs-loc">Empire Casino, London</p>
+      <p class="cs-desc">Via Equip designed and installed specialized kitchen equipment for 7th Cat at Empire Casino, ensuring seamless, high-efficiency operation to meet the demands of a bustling casino dining environment.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/rasa-sayang-chinatown-london-1.jpg" alt="Rasa Sayang" loading="lazy"></div>
+      <h2 class="cs-name">Rasa Sayang</h2>
+      <p class="cs-loc">Chinatown London</p>
+      <p class="cs-desc">Via Equip designed and installed custom kitchen equipment for Rasa Sayang in Chinatown, supporting the restaurant’s commitment to authentic Southeast Asian flavors and exceptional service.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/royal-china-london-1.jpg" alt="Royal China" loading="lazy"></div>
+      <h2 class="cs-name">Royal China</h2>
+      <p class="cs-loc">London</p>
+      <p class="cs-desc">Via Equip provided expertly designed kitchen equipment for Royal China, enhancing efficiency and precision to support the restaurant’s renowned Chinese culinary standards and commitment to quality.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/shan-shui-heathrow-airport-1.jpg" alt="Shan Shui" loading="lazy"></div>
+      <h2 class="cs-name">Shan Shui</h2>
+      <p class="cs-loc">Heathrow Airport</p>
+      <p class="cs-desc">Via Equip designed and installed a fully electric, for Shan Shui at Heathrow Airport, prioritizing energy efficiency and safety. This cutting-edge setup aligns with safety regulations and high-demand fast services in the airport for travelers.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/golden-dragon-london-1.jpg" alt="Golden Dragon" loading="lazy"></div>
+      <h2 class="cs-name">Golden Dragon</h2>
+      <p class="cs-loc">London</p>
+      <p class="cs-desc">Via Equip delivered expertly crafted kitchen solutions for Golden Dragon, optimizing efficiency and precision to uphold the restaurant&#x27;s exceptional Chinese culinary traditions.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/mrs-chew-s-birmingham-1.jpg" alt="Mrs Chew&#x27;s" loading="lazy"></div>
+      <h2 class="cs-name">Mrs Chew&#x27;s</h2>
+      <p class="cs-loc">Birmingham</p>
+      <p class="cs-desc">Via Equip has partnered with Mrs. Chew’s, a popular Chinese restaurant chain, to install kitchens for their high street and shopping center locations across the UK.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/royal-china-club-london-1.jpg" alt="Royal China Club" loading="lazy"></div>
+      <h2 class="cs-name">Royal China Club</h2>
+      <p class="cs-loc">London</p>
+      <p class="cs-desc">Via Equip expertly designed and installed bespoke kitchen solutions for Royal China Club, aligning with their reputation for delivering premium Chinese cuisine.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/ellen-kensington-hotel-1.jpg" alt="Ellen Kensington Hotel" loading="lazy"></div>
+      <h2 class="cs-name">Ellen Kensington Hotel</h2>
+      <p class="cs-loc">&nbsp;</p>
+      <p class="cs-desc">Via Equip upgraded and custom-produced gas cookers with turbo burners for Ellen Kensington Hotel, ensuring high-performance cooking. Our tailored solution enhances efficiency and meets the top-tier standards of this luxury hospitality kitchen.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/din-tai-fung-canary-wharf-1.jpg" alt="Din Tai Fung" loading="lazy"></div>
+      <h2 class="cs-name">Din Tai Fung</h2>
+      <p class="cs-loc">Canary Wharf</p>
+      <p class="cs-desc">Via Equip supplied and installed exclusively designed dim sum steamers for Din Tai Fung Canary Wharf, delivering 30% energy savings and rapid steaming in just 4 minutes. Our tailored kitchen solutions ensure efficiency for world-class dim sum preparation.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/charco-charco-holborn-1.jpg" alt="Charco Charco" loading="lazy"></div>
+      <h2 class="cs-name">Charco Charco</h2>
+      <p class="cs-loc">Holborn</p>
+      <p class="cs-desc">Via Equip provided bespoke kitchen solutions for Charco Charco. Our high-performance equipment was designed to meet the demands of authentic Japanese grilling, ensuring precision, and exceptional results for their signature dishes.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/murger-han-london-1.jpg" alt="Murger Han" loading="lazy"></div>
+      <h2 class="cs-name">Murger Han</h2>
+      <p class="cs-loc">London</p>
+      <p class="cs-desc">Via Equip designed and installed Murger Han’s All-Electric Kitchen, a modern setup that blends sustainability and efficiency, perfectly supporting their craft of authentic Chinese sandwiches in London.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/p-f-chang-s-london-1.jpg" alt="P.F. Chang&#x27;s" loading="lazy"></div>
+      <h2 class="cs-name">P.F. Chang&#x27;s</h2>
+      <p class="cs-loc">London</p>
+      <p class="cs-desc">Via Equip provided bespoke kitchen solutions for P.F. Chang’s. Our high-performance equipment was tailored to meet the demands of their modern Chinese-inspired cuisine, ensuring efficiency, precision, and exceptional results for their signature dishes.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/eat-tokyo-notting-hill-1.jpg" alt="Eat Tokyo" loading="lazy"></div>
+      <h2 class="cs-name">Eat Tokyo</h2>
+      <p class="cs-loc">Notting Hill</p>
+      <p class="cs-desc">Via Equip upgraded the cooking line and gas pipelines for Eat Tokyo, enhancing the efficiency and reliability of their kitchen setup. Our tailored solutions ensure their team can continue delivering authentic Japanese cuisine with precision and consistency.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/mama-li-city-of-london-1.jpg" alt="Mama Li" loading="lazy"></div>
+      <h2 class="cs-name">Mama Li</h2>
+      <p class="cs-loc">City of London</p>
+      <p class="cs-desc">Via Equip designed and upgraded bespoke stainless steel worktables and sinks for Mama Li, ensuring durability and functionality. We also designed and installed high-performance kitchen equipment, creating a tailored solution to support their culinary excellence.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/shangri-la-hotel-london-1.jpg" alt="Shangri La Hotel" loading="lazy"></div>
+      <h2 class="cs-name">Shangri La Hotel</h2>
+      <p class="cs-loc">London</p>
+      <p class="cs-desc">Via Equip upgraded and custom-produced the gas cookers with turbos for the iconic Shangri-La Hotel, a London landmark. Our tailored solution ensures top-tier performance to meet the high standards of their world-class kitchen.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/baoziinn-london-1.jpg" alt="BaoziInn" loading="lazy"></div>
+      <h2 class="cs-name">BaoziInn</h2>
+      <p class="cs-loc">London</p>
+      <p class="cs-desc">Via Equip crafted and installed bespoke kitchen solutions for BaoziInn, perfectly suited to their vibrant Asian flavors. The high-performance equipment ensures efficiency and consistency, supporting their dedication to authentic culinary excellence.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/din-tai-fung-centre-point-1.jpg" alt="Din Tai Fung" loading="lazy"></div>
+      <h2 class="cs-name">Din Tai Fung</h2>
+      <p class="cs-loc">Centre Point</p>
+      <p class="cs-desc">Via Equip custom-designed and installed high-efficiency dim sum steamers for Din Tai Fung Centre Point, ensuring rapid steaming and energy efficiency. Our bespoke solutions support the restaurant’s high standards for authentic dumpling perfection.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/citarasa-pan-asian-london-1.jpg" alt="Citarasa Pan-Asian" loading="lazy"></div>
+      <h2 class="cs-name">Citarasa Pan-Asian</h2>
+      <p class="cs-loc">London</p>
+      <p class="cs-desc">Via Equip designed and installed the kitchen for Citarasa Pan-Asian, a new destination for Southeast Asian cuisine. Our tailored setup ensures the most efficient operations, perfectly complementing their bold and authentic flavors.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/mrs-bakery-chinatown-1.jpg" alt="Mrs Bakery" loading="lazy"></div>
+      <h2 class="cs-name">Mrs Bakery</h2>
+      <p class="cs-loc">Chinatown</p>
+      <p class="cs-desc">Via Equip designed and installed a recirculating ventilation system, walk-in freezer, and chiller for Mrs Bakery Chinatown, ensuring a high-efficiency workspace. Our tailored solutions support seamless baking operations in this vibrant London hotspot.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/the-eight-restaurant-chinatown-1.jpg" alt="The Eight Restaurant" loading="lazy"></div>
+      <h2 class="cs-name">The Eight Restaurant</h2>
+      <p class="cs-loc">Chinatown</p>
+      <p class="cs-desc">Via Equip designed and installed the entire commercial kitchen and ventilation system for The Eight Restaurant, a Hong Kong-style eatery in Chinatown. Our bespoke solutions ensure efficiency and reliability to support their authentic culinary offerings.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/pang-pang-hot-pot-london-1.jpg" alt="Pang Pang Hot Pot" loading="lazy"></div>
+      <h2 class="cs-name">Pang Pang Hot Pot</h2>
+      <p class="cs-loc">London</p>
+      <p class="cs-desc">Via Equip provided custom-designed kitchen solutions for Pang Pang Hot Pot, delivering high-performance equipment that supports fast, efficient service and enhances the authentic hot pot experience.</p>
+    </article>
+    <article class="cs-card">
+      <div class="cs-photo"><img src="../assets/kitchen/tiger-hill-bang-bang-foodhall-1.jpg" alt="Tiger Hill" loading="lazy"></div>
+      <h2 class="cs-name">Tiger Hill</h2>
+      <p class="cs-loc">Bang Bang Foodhall</p>
+      <p class="cs-desc">Via Equip designed and installed a tailored open commercial kitchen solution for Tiger Hill, specializing in bubble tea. Our high-performance equipment ensures smooth operations, enabling the efficient preparation of their signature beverages.</p>
+    </article>
+  </div>
+</main>
+</body>
+</html>
