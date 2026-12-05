@@ -487,7 +487,9 @@ hr {
         </div>
       </div>
 
-      <form class="contact-form" id="contact-form">
+      <form class="contact-form" id="contact-form" action="https://formspree.io/f/mrpkzyar" method="POST">
+        <input type="hidden" name="_subject" value="New enquiry from kimltd.info">
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
         <div class="field-row">
           <div class="field">
             <label for="g5-name">Name</label>
@@ -500,10 +502,11 @@ hr {
         </div>
         <div class="field">
           <label for="g5-message">Message</label>
-          <textarea id="g5-message" name="message" rows="6" placeholder="How can we help?"></textarea>
+          <textarea id="g5-message" name="message" rows="6" placeholder="How can we help?" required></textarea>
         </div>
         <button class="btn-send" type="submit">Send message</button>
         <p class="form-note">We’ll only use your details to reply to this enquiry.</p>
+        <p class="form-error" id="form-error" style="display:none;color:#c62828;margin-top:12px">Sorry, your message couldn’t be sent. Please try again or email us at <a href="mailto:info@kimltd.info">info@kimltd.info</a>.</p>
       </form>
 
       <p class="form-thanks" id="form-thanks">Thank you for your response. <img class="emoji" alt="✨" src="assets/emoji/2728.svg"></p>
@@ -513,11 +516,18 @@ hr {
 </main>
 
 <script>
-  // Demo only: shows the thank-you message. Connect to a real form service to receive messages.
-  document.getElementById("contact-form").addEventListener("submit", function (e) {
+  document.getElementById("contact-form").addEventListener("submit", async function (e) {
     e.preventDefault();
-    this.style.display = "none";
-    document.getElementById("form-thanks").style.display = "block";
+    var form = this, btn = form.querySelector(".btn-send"), err = document.getElementById("form-error");
+    err.style.display = "none"; btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      var res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } });
+      if (!res.ok) throw new Error("send failed");
+      form.style.display = "none";
+      document.getElementById("form-thanks").style.display = "block";
+    } catch (x) {
+      err.style.display = "block"; btn.disabled = false; btn.textContent = "Send message";
+    }
   });
 </script>
 </body>
