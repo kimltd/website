@@ -83,7 +83,7 @@ html { scroll-behavior: smooth; }
 }
 .brand { display: flex; align-items: center; gap: 12px; color: #1d1d1f; text-decoration: none; }
 .brand:hover { text-decoration: none; }
-.brand img { height: 48px; width: auto; }   /* K logo with its tagline */
+.brand img { height: 34px; width: auto; }   /* K logo */
 .brand-name { font-size: 17px; font-weight: 400; letter-spacing: -0.01em; color: #0b1633; white-space: nowrap; }
 .brand-full { font-weight: 400; color: #6e6e73; margin-left: 4px; }
 .nav-links { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; gap: 30px; }
@@ -189,22 +189,22 @@ hr {
   .btn-send { align-self: stretch; text-align: center; }
 }
 
-/* ============================ Contact info bar ============================ */
-.contact-info-area {
-  border-top: 1px solid var(--footer-line);
-  padding: 18px max(var(--page-gutter), calc((100% - var(--page-width)) / 2 + var(--page-gutter))) 8px;
-  font-size: 16px; line-height: 1.8;
-  text-align: left;
+/* ============================ Footer (Apple-style sitemap) ============================ */
+.site-footer {
+  background: #f5f5f7; color: #6e6e73;
+  font-family: var(--font-modern); font-size: 12px; line-height: 1.5;
+  padding: 40px 0 24px; margin-top: 0;
 }
-.contact-info-area > span { display: inline-block; padding: 0 20px 9px 0; }
-.contact-info-area .icon {
-  width: 16px; height: 16px;
-  fill: var(--text);
-  position: relative; top: -1px;
-  vertical-align: middle;
-  margin-right: 5px;
-}
-.site-footer { border-top: 1px solid var(--footer-line); min-height: 36px; }
+.site-footer .ft-wrap { max-width: var(--page-width); margin: 0 auto; padding: 0 var(--page-gutter); }
+.site-footer .ft-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-bottom: 28px; border-bottom: 1px solid #d2d2d7; }
+.site-footer h4 { font-family: var(--font-modern); font-size: 12px; font-weight: 600; font-style: normal; letter-spacing: 0; text-transform: none; line-height: 1.5; color: #1d1d1f; margin: 0 0 10px; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin: 0 0 8px; }
+.site-footer a { color: #6e6e73; text-decoration: none; }
+.site-footer a:hover { color: #1d1d1f; text-decoration: underline; }
+.site-footer .ft-legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-top: 16px; }
+@media (max-width: 900px) { .site-footer .ft-cols { grid-template-columns: repeat(2, 1fr); gap: 28px 24px; } }
+@media (max-width: 480px) { .site-footer .ft-legal { flex-direction: column; } }
 
 /* ============================ HERO (new design) ============================ */
 .hero {
@@ -448,7 +448,7 @@ hr {
 <nav class="global-nav" id="top">
   <div class="nav-inner">
     <a class="brand" href="../index.html" aria-label="KIM &amp; Co home">
-      <img src="../assets/logo-kim-co.png" alt="KIM &amp; Co">
+      <img src="../assets/logo-k-only.png" alt="KIM &amp; Co">
       <span class="brand-name">KIM &amp; Co<span class="brand-full"> Commercial Catering Strategy</span></span>
     </a>
     <ul class="nav-links">
@@ -470,5 +470,47 @@ hr {
   <!-- TODO: case study content goes here -->
   <div class="cs-empty">Case studies coming soon.</div>
 </main>
+<footer class="site-footer">
+  <div class="ft-wrap">
+    <div class="ft-cols">
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="../case-studies/commercial-energy.html">Commercial Energy</a></li>
+          <li><a href="../case-studies/payment-solutions.html">Payment Solutions</a></li>
+          <li><a href="../case-studies/business-consultancy.html">Business Consultancy</a></li>
+          <li><a href="../case-studies/commercial-kitchen-equipment.html">Kitchen Equipment</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../community-sport.html">Community &amp; Sport</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="../complaints.html">Complaints Procedure</a></li>
+          <li><a href="../contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:info@kimltd.info">info@kimltd.info</a></li>
+          <li><a href="tel:+442030113023">020 3011 3023</a></li>
+          <li><a href="https://maps.google.com/maps?q=Business+Design+Centre,+52+Upper+St,+London+N1+0QH" target="_blank" rel="noopener">KIM LTD Business Design Centre<br>52 Upper St, London N1 0QH</a></li>
+          <li>Monday to Friday, 9am – 5pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-legal">
+      <span>Copyright © 2019–2026 KIM LTD. All rights reserved.</span>
+      <span>KIM &amp; Co Commercial Catering Strategy</span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
