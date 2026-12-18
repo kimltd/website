@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Solutions | KIM LTD</title>
+<link rel="icon" href="assets/logo-k.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   DESIGN TOKENS — values taken from the live site (Radcliffe 2 theme)
+   ===================================================================== */
+:root {
+  --bg:            #ffffff;   /* page background */
+  --text:          #222222;   /* all body text */
+  --button-bg:     #32373c;   /* pill buttons */
+  --topbar:        #222222;   /* 9px bar at the very top */
+  --rule:          #808080;   /* horizontal separators */
+  --footer-line:   #dddddd;   /* lines around the footer info bar */
+  --font-body:     var(--font-modern);   /* one font for the whole page */
+  --font-heading:  var(--font-modern);
+  --page-width:    1536px;    /* shared container width */
+  --page-gutter:   44px;      /* shared left/right edge */
+  --font-modern:   "Plus Jakarta Sans", "Segoe UI", sans-serif;   /* new hero + cards */
+}
+
+/* ============================ Base ============================ */
+* { box-sizing: border-box; }
+html { font-size: 10px; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.8;            /* 36px */
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; vertical-align: middle; }
+p { margin: 0 0 36px; }
+strong { font-weight: 700; }
+.uppercase { text-transform: uppercase; }
+
+/* WordPress-style emoji images (Twemoji) */
+img.emoji {
+  display: inline !important;
+  height: 1em !important; width: 1em !important;
+  margin: 0 .07em !important;
+  vertical-align: -0.1em !important;
+  border: none !important; box-shadow: none !important;
+  background: none !important; padding: 0 !important;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--text);
+  margin: 0 0 18px;
+}
+h2 { font-size: 30px; line-height: 36px; }
+h3 { font-size: 25px; line-height: 36px; }
+h4 { font-size: 20px; line-height: 36px; }
+
+/* ============================ Global nav (Apple-style) ============================ */
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 72px; }            /* anchors land below the sticky bar */
+.global-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255, 255, 255, .72);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+          backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, .08);
+  font-family: var(--font-modern);
+}
+.nav-inner {
+  max-width: 1536px; height: 60px; margin: 0 auto; padding: 0 44px;
+  display: flex; align-items: center; gap: 32px;
+}
+.brand { display: flex; align-items: center; gap: 12px; color: #1d1d1f; text-decoration: none; }
+.brand:hover { text-decoration: none; }
+.brand img { height: 34px; width: auto; }   /* K logo */
+.brand-name { font-size: 17px; font-weight: 400; letter-spacing: -0.01em; color: #0b1633; white-space: nowrap; }
+.brand-full { font-weight: 400; color: #6e6e73; margin-left: 4px; }
+.nav-links { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; gap: 30px; }
+.nav-links a { font-size: 14px; line-height: 1; color: #1d1d1f; opacity: .8; transition: opacity .2s; white-space: nowrap; }
+@media (max-width: 1240px) { .brand-full { display: none; } }          /* make room for the menu */
+@media (max-width: 1000px) { .nav-inner { gap: 20px; } .nav-links { gap: 18px; } }
+.nav-links a:hover { opacity: 1; text-decoration: none; }
+.nav-cta {
+  font-size: 14px; font-weight: 600; line-height: 1;
+  color: #fff; background: #0b4fd6;
+  padding: 9px 16px; border-radius: 980px;
+}
+.nav-cta:hover { background: #0942b5; text-decoration: none; }
+
+/* ============================ Content column ============================ */
+.entry-content {
+  max-width: var(--page-width); margin: 0 auto;
+  padding: 0 var(--page-gutter);      /* same left edge and width as the hero and cards */
+}
+
+/* Pill button (Contact Us) */
+.button {
+  display: inline-block;
+  background: var(--button-bg);
+  color: #fff;
+  border: 0;
+  border-radius: 9999px;
+  padding: calc(.667em + 2px) calc(1.333em + 2px);
+  font: inherit;
+  font-size: 20px; line-height: 36px;
+  text-align: center;
+  cursor: pointer;
+}
+.button:hover { text-decoration: none; }
+
+/* Separators */
+hr {
+  height: 1px;
+  background: #ccc;
+  border: 0;
+  border-top: 2px solid var(--rule);
+  margin: 10px 0 32px;
+}
+
+/* Complaint procedures */
+.small { font-size: 14px; line-height: 1.8; margin-bottom: 25.2px; }
+.alignleft { float: left; margin: .5em 1em .5em 0; }
+.alignleft img { display: block; width: 300px; }
+
+/* ============================ CONTACT (Apple-style) ============================ */
+.contact-section { font-family: var(--font-modern); margin: 96px 0 96px; }
+.contact-head { margin-bottom: 40px; }
+.contact-section .section-title {
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(24px, 2vw, 30px); line-height: 1.25; letter-spacing: -0.015em;
+  color: #0b1633; margin: 0 0 10px;
+}
+.contact-head p { font-size: 17px; line-height: 1.7; color: #6e6e73; margin: 0; }
+
+.contact-cols { display: grid; grid-template-columns: 320px 1fr; gap: 64px; align-items: start; }
+.contact-details { display: flex; flex-direction: column; gap: 26px; }
+.detail { display: flex; flex-direction: column; gap: 4px; }
+.detail-label {
+  font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #86868b;
+}
+.detail a, .detail p { font-size: 17px; line-height: 1.6; color: #1d1d1f; margin: 0; }
+.detail a { color: #0b4fd6; }
+
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-size: 14px; font-weight: 600; color: #1d1d1f; }
+.field input, .field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: var(--font-modern); font-size: 17px; line-height: 1.5;
+  color: #1d1d1f; background: #f5f5f7;
+  border: 1px solid transparent; border-radius: 12px;
+  transition: border-color .2s, background .2s;
+}
+.field textarea { resize: vertical; min-height: 150px; }
+.field input::placeholder, .field textarea::placeholder { color: #a1a1a6; }
+.field input:focus, .field textarea:focus {
+  outline: none; background: #fff; border-color: #0b4fd6;
+  box-shadow: 0 0 0 3px rgba(11, 79, 214, .12);
+}
+.btn-send {
+  align-self: flex-start;
+  padding: 14px 32px;
+  font-family: var(--font-modern); font-size: 17px; font-weight: 600;
+  color: #fff; background: #0b4fd6;
+  border: 0; border-radius: 980px; cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.btn-send:hover { background: #0942b5; transform: translateY(-1px); }
+.form-note { font-size: 13px; color: #86868b; margin: 0; }
+.form-thanks { display: none; grid-column: 1 / -1; font-size: 19px; font-weight: 600; color: #0b4fd6; }
+
+@media (max-width: 860px) {
+  .contact-section { margin: 64px 0; }
+  .contact-cols { grid-template-columns: 1fr; gap: 36px; }
+  .field-row { grid-template-columns: 1fr; }
+  .btn-send { align-self: stretch; text-align: center; }
+}
+
+/* ============================ Footer (Apple-style sitemap) ============================ */
+.site-footer {
+  background: #f5f5f7; color: #6e6e73;
+  font-family: var(--font-modern); font-size: 12px; line-height: 1.5;
+  padding: 40px 0 24px; margin-top: 0;
+}
+.site-footer .ft-wrap { max-width: var(--page-width); margin: 0 auto; padding: 0 var(--page-gutter); }
+.site-footer .ft-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-bottom: 28px; border-bottom: 1px solid #d2d2d7; }
+.site-footer h4 { font-family: var(--font-modern); font-size: 12px; font-weight: 600; font-style: normal; letter-spacing: 0; text-transform: none; line-height: 1.5; color: #1d1d1f; margin: 0 0 10px; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin: 0 0 8px; }
+.site-footer a { color: #6e6e73; text-decoration: none; }
+.site-footer a:hover { color: #1d1d1f; text-decoration: underline; }
+.site-footer .ft-legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-top: 16px; }
+@media (max-width: 900px) { .site-footer .ft-cols { grid-template-columns: repeat(2, 1fr); gap: 28px 24px; } }
+@media (max-width: 480px) { .site-footer .ft-legal { flex-direction: column; } }
+
+/* ============================ HERO (new design) ============================ */
+.hero {
+  --navy: #0b1633;
+  --blue: #0b4fd6;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f6f7f9 0%, #ffffff 100%);
+  font-family: var(--font-modern);
+  color: var(--navy);
+  min-height: 570px;
+  display: flex; align-items: center;
+}
+.hero-photo {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 46%;
+  background: url("assets/hero-meeting.jpg") center / cover no-repeat;
+  /* soft fade into the white on the left edge */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+}
+.hero-inner { position: relative; width: 100%; max-width: 1536px; margin: 0 auto; padding: 72px 44px; }
+.hero-text { max-width: min(780px, 52vw); }
+.hero-title {
+  font-family: var(--font-modern);
+  font-style: normal; font-weight: 800;
+  font-size: clamp(36px, 4.3vw, 74px); line-height: 1.1;
+  white-space: nowrap;          /* one line on desktop, like the mockup */
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin: 0 0 36px;
+}
+.hero-lead { font-size: 21px; line-height: 1.5; max-width: 600px; margin: 0 0 44px; color: #1c2438; }
+.hero-services {
+  list-style: none; padding: 0; margin: 0 0 56px;
+  display: flex; flex-wrap: nowrap; align-items: center;   /* always one line on desktop */
+  font-size: clamp(14px, 1.35vw, 20px); line-height: 1.3; color: var(--navy);
+}
+.hero-services li { display: flex; align-items: center; gap: .6em; white-space: nowrap; }
+.hero-services li + li::before {
+  content: ""; width: 1px; height: 1.1em; background: #c9ced8; margin: 0 clamp(10px, 1.4vw, 22px);
+}
+.hero-services svg { width: 1.4em; height: 1.4em; flex: none; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 26px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 280px; padding: 18px 38px;
+  font-family: var(--font-modern); font-size: 20px; font-weight: 600; line-height: 1.5;
+  border-radius: 6px; border: 2px solid var(--blue);
+  text-decoration: none; transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn-primary { background: var(--blue); color: #fff; box-shadow: 0 8px 18px rgba(11, 79, 214, .25); }
+.btn-outline { background: #fff; color: var(--blue); }
+
+/* ============================ VALUE CARDS ============================ */
+.value-cards .section-title {
+  grid-column: 1 / -1;               /* spans all three cards */
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(24px, 2vw, 30px); line-height: 1.25; letter-spacing: -0.015em;
+  color: #0b1633; text-align: left;
+  margin: 0 0 6px;
+}
+.value-cards {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+  max-width: 1536px; margin: 0 auto; padding: 48px 44px 64px;
+  font-family: var(--font-modern);
+}
+.card {
+  display: flex; gap: 22px; align-items: flex-start;
+  padding: 54px 24px 60px;
+  background: #fff;
+  border: 1px solid #eceef2; border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(15, 30, 70, .04);
+}
+.card-icon {
+  flex: none; width: 118px; height: 124px; border-radius: 50%;
+  background: #eef3fd;
+  display: flex; align-items: center; justify-content: center;
+}
+.card-icon svg { width: 62px; height: 62px; fill: none; stroke: #1649c9; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 {
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(20px, 1.6vw, 24px); line-height: 1.3; letter-spacing: -0.01em; color: #0b1633;
+  margin: 14px 0 18px;
+}
+.card-bar { display: block; width: 46px; height: 4px; border-radius: 2px; background: #1649c9; margin-bottom: 26px; }
+.card p { font-size: 17px; line-height: 1.9; color: #1c2438; margin: 0; }
+
+/* keep the photo clear of the text on mid-size screens */
+@media (max-width: 1500px) { .hero-photo { width: 40%; } }
+@media (max-width: 1000px) { .hero-photo { width: 36%; } }
+@media (max-width: 1100px) {
+  .value-cards { grid-template-columns: 1fr; max-width: 720px; }
+}
+@media (max-width: 860px) {
+  :root { --page-gutter: 20px; }
+  .nav-inner { padding: 0 20px; gap: 16px; }
+  .nav-links { display: none; }
+  .brand-full { display: none; }   /* phones: show just KIM & Co */
+  .nav-cta { margin-left: auto; font-size: 13px; padding: 8px 14px; }
+  .hero { flex-direction: column; min-height: 0; }
+  .hero-photo {
+    position: relative; width: 100%; height: 300px;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  }
+  .hero-inner { padding: 32px 20px 48px; }
+  .hero-title { white-space: normal; }
+  .hero-text { max-width: none; }
+  .hero-lead, .hero-services { font-size: 18px; }
+  .hero-services { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .hero-services li + li::before { display: none; }
+  .btn { min-width: 0; flex: 1 1 100%; }
+  .value-cards { padding: 24px 20px 48px; }
+  .card { padding: 28px 20px; gap: 18px; }
+  .card-icon { width: 80px; height: 84px; }
+  .card-icon svg { width: 44px; height: 44px; }
+}
+
+/* ============================ SERVICES ============================ */
+.services { font-family: var(--font-modern); padding: 80px 0 64px; }   /* more room above the section title */
+.services .section-title {
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(24px, 2vw, 30px); line-height: 1.25; letter-spacing: -0.015em;
+  color: #0b1633; margin: 0 0 10px;
+}
+.section-intro {                       /* one line on desktop: text shrinks slightly to fit */
+  font-size: min(17px, calc((100vw - 96px) / 79)); white-space: nowrap;
+  line-height: 1.8; color: #1c2438; margin: 0 0 32px;
+}
+@media (max-width: 1100px) { .section-intro { font-size: 15px; white-space: normal; } }
+.service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.service-card {
+  display: flex; flex-direction: column;
+  padding: 32px 28px 28px;
+  background: #fff; border: 1px solid #eceef2; border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(15, 30, 70, .04);
+}
+.service-icon {
+  width: 56px; height: 56px; border-radius: 50%; background: #eef3fd;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+}
+.service-icon svg { width: 28px; height: 28px; }
+.service-card h3 {
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(20px, 1.6vw, 24px); line-height: 1.3; color: #0b1633; margin: 0 0 12px;
+}
+.service-desc { font-size: 16px; line-height: 1.75; color: #1c2438; margin: 0 0 24px; flex: 1; }
+.case-label {
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: #6b7385; margin: 0 0 10px;
+}
+.logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+.logo-tile {
+  height: 64px; padding: 8px;
+  background: #fff; border: 1px solid #eceef2; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.case-link { font-size: 15px; font-weight: 600; color: #0b4fd6; align-self: flex-start; }
+.case-link:hover { text-decoration: none; }
+.case-link span { display: inline-block; transition: transform .15s; }
+.case-link:hover span { transform: translateX(3px); }
+
+@media (max-width: 1280px) { .service-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px)  { .service-grid { grid-template-columns: 1fr; } }
+
+/* ============================ COMPLAINTS (Apple-style, collapsible) ============================ */
+/* (complaints styles are used by complaints.html, which shares this stylesheet) */
+.complaints-section { font-family: var(--font-modern); }
+.complaints-section .section-title {
+  font-family: var(--font-modern); font-style: normal; font-weight: 700;
+  font-size: clamp(24px, 2vw, 30px); line-height: 1.25; letter-spacing: -0.015em;
+  color: #0b1633; margin: 0 0 14px;
+}
+.complaints-lead { font-size: 17px; line-height: 1.7; color: #6e6e73; margin: 0 0 12px; }
+.complaints-lead + .complaints-lead { margin-bottom: 20px; }
+.complaints-contact { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: #6e6e73; margin-bottom: 36px; }
+.complaints-contact a { color: #0b4fd6; }
+
+.steps { border-top: 1px solid #e2e2e7; }   /* full container width */
+.step { border-bottom: 1px solid #e2e2e7; }
+.step summary {
+  display: flex; align-items: baseline; gap: 16px;
+  padding: 18px 40px 18px 0; position: relative;
+  cursor: pointer; list-style: none;
+  font-size: 17px; color: #1d1d1f;
+}
+.step summary::-webkit-details-marker { display: none; }
+.step summary::after {
+  content: ""; position: absolute; right: 6px; top: 50%;
+  width: 9px; height: 9px; margin-top: -6px;
+  border-right: 1.8px solid #86868b; border-bottom: 1.8px solid #86868b;
+  transform: rotate(45deg); transition: transform .25s;
+}
+.step[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.step summary:hover .step-title { color: #0b4fd6; }
+.step-no { flex: none; width: 62px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #86868b; }
+.step-title { font-weight: 600; }
+.step-body { padding: 0 40px 22px 78px; }
+.step-body p { font-size: 15px; line-height: 1.75; color: #6e6e73; margin: 0 0 12px; }
+.step-body p:last-child { margin-bottom: 0; }
+.step-body a { color: #0b4fd6; }
+
+
+@media (max-width: 700px) {
+  .step summary { flex-direction: column; gap: 2px; }
+  .step-body { padding-left: 0; }
+}
+
+/* ============================ Small screens ============================ */
+@media (max-width: 767px) {
+  .contact-info-label { position: absolute; left: -999999em; }
+}
+@media (max-width: 599px) {
+}
+</style>
+<style>
+/* ---------- Service detail pages ---------- */
+.sv { font-family: var(--font-modern); color: #1d1d1f; }
+.sv-wrap { max-width: var(--page-width); margin: 0 auto; padding-left: var(--page-gutter); padding-right: var(--page-gutter); }
+.sv-hero { background: #f5f5f7; }
+.sv-hero .sv-wrap { padding-top: 56px; padding-bottom: 72px; }
+.sv-back { display: inline-block; margin-bottom: 36px; font-size: 15px; font-weight: 600; color: #0b4fd6; }
+.sv-title { font-family: var(--font-modern); font-style: normal; font-weight: 800; font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.1; letter-spacing: -0.02em; color: #0b1633; margin: 0 0 10px; }
+.sv-sub { font-size: clamp(19px, 1.6vw, 24px); font-weight: 600; color: #6e6e73; margin: 0 0 28px; letter-spacing: -0.01em; }
+.sv-lead { font-size: 19px; line-height: 1.6; color: #1d1d1f; max-width: 900px; margin: 0 0 16px; }
+.sv-lead:last-child { margin-bottom: 0; }
+.sv-title + .sv-lead { margin-top: 28px; }
+.sv-section { padding-top: 88px; }
+.sv-h2 { font-family: var(--font-modern); font-style: normal; font-weight: 700; font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1.2; letter-spacing: -0.02em; color: #0b1633; margin: 0 0 32px; }
+.sv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.sv-card { background: #fff; border: 1px solid #eceef2; border-radius: 18px; padding: 36px 36px 32px;
+  box-shadow: 0 2px 10px rgba(15, 30, 70, .04); }
+.sv-card.wide { grid-column: 1 / -1; }
+.sv-grid.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1100px) { .sv-grid.three { grid-template-columns: repeat(2, 1fr); } .sv-grid.three .sv-card:nth-child(3) { grid-column: 1 / -1; } }
+.sv-num { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: #0b4fd6; margin: 0 0 10px; }
+.sv-card h3 { font-family: var(--font-modern); font-style: normal; font-weight: 700; font-size: 24px; line-height: 1.25;
+  letter-spacing: -0.01em; color: #0b1633; margin: 0 0 12px; }
+.sv-card p { font-size: 16px; line-height: 1.7; color: #424245; margin: 0 0 14px; }
+.sv-card p:last-child { margin-bottom: 0; }
+.sv-list { list-style: none; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid #eceef2; }
+.sv-list li { position: relative; padding-left: 26px; margin: 0 0 10px; font-size: 15px; line-height: 1.55; color: #1d1d1f; }
+.sv-list li:last-child { margin-bottom: 0; }
+.sv-list li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 12px; height: 7px;
+  border-left: 2px solid #0b4fd6; border-bottom: 2px solid #0b4fd6; transform: rotate(-45deg); }
+.sv-sub2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 28px; }
+.sv-sub2 h4 { font-family: var(--font-modern); font-style: normal; font-weight: 700; font-size: 18px; color: #0b1633; margin: 0 0 8px; }
+.sv-pills { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.sv-pills li { font-size: 15px; color: #1d1d1f; background: #f5f5f7; border-radius: 980px; padding: 11px 20px; }
+.sv-intro { font-size: 17px; color: #6e6e73; margin: -18px 0 28px; }
+.sv-clients { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.sv-logo { height: 104px; padding: 16px 20px; background: #fff; border: 1px solid #eceef2; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; }
+.sv-logo.dark { background: #1d1d1f; border-color: #1d1d1f; }
+.sv-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.sv-cta { margin: 96px 0 120px; background: #0b1633; color: #fff; border-radius: 28px; padding: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.sv-cta h2 { font-family: var(--font-modern); font-style: normal; font-weight: 700; color: #fff;
+  font-size: clamp(24px, 2.4vw, 34px); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 10px; }
+.sv-cta p { font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.75); margin: 0; max-width: 820px; }
+.sv-cta a { flex: none; font-size: 17px; font-weight: 600; color: #0b1633; background: #fff; padding: 14px 28px; border-radius: 980px; white-space: nowrap; }
+.sv-cta a:hover { text-decoration: none; opacity: .9; }
+@media (max-width: 1100px) { .sv-clients { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 860px) {
+  .sv-grid, .sv-grid.three, .sv-sub2 { grid-template-columns: 1fr; }
+  .sv-grid.three .sv-card:nth-child(3) { grid-column: auto; }
+  .sv-sub2 { gap: 28px; }
+  .sv-cta { flex-direction: column; align-items: flex-start; padding: 36px 28px; }
+}
+@media (max-width: 600px) {
+  .sv-card { padding: 28px 24px; }
+  .sv-clients { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .sv-logo { height: 76px; padding: 10px 12px; }
+  .sv-section { padding-top: 64px; }
+}
+</style>
+</head>
+<body>
+<nav class="global-nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="KIM &amp; Co home">
+      <img src="assets/logo-k-only.png" alt="KIM &amp; Co">
+      <span class="brand-name">KIM &amp; Co<span class="brand-full"> Commercial Catering Strategy</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#services" aria-current="page">Services</a></li>
+      <li><a href="community-sport.html">Community &amp; Sport</a></li>
+      <li><a href="complaints.html">Complaints</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="contact.html">Book a Consultation</a>
+  </div>
+</nav>
+
+<main class="sv">
+<header class="sv-hero">
+  <div class="sv-wrap">
+    <a class="sv-back" href="index.html#services">← Back to services</a>
+    <h1 class="sv-title">Payment Solutions</h1>
+    <p class="sv-lead">At KIM, we help businesses find practical and reliable ways to accept payments. Whether you run a restaurant, retail shop, supermarket or another type of business, having the right payment solution can make everyday transactions smoother and create a more convenient experience for your customers.</p>
+    <p class="sv-lead">We support businesses with a range of payment options, including card payment terminals, digital wallet payments and cross-border payment solutions. By understanding how your business operates and the types of customers you serve, we help you explore suitable payment services for your needs.</p>
+    <p class="sv-lead">From understanding available options and arranging merchant applications to helping with payment terminal setup and onboarding, KIM aims to make the process straightforward, so you can focus on running your business.</p>
+  </div>
+</header>
+
+<div class="sv-wrap">
+  <section class="sv-section">
+    <h2 class="sv-h2">Our Payment Services</h2>
+    <div class="sv-grid">
+    <article class="sv-card">
+      <p class="sv-num">01</p>
+      <h3>Card Payment Terminals</h3>
+      <p>We help businesses explore card payment solutions for face-to-face transactions, including payment terminals that allow customers to pay using major debit and credit cards such as Visa and Mastercard.</p>
+      <p>Depending on the provider and solution selected, businesses may have different terminal options to suit their day-to-day operations.</p>
+      <p>KIM can assist with reviewing available options, introducing suitable providers and guiding businesses through the merchant application and onboarding process.</p>
+      
+    </article>
+    <article class="sv-card">
+      <p class="sv-num">02</p>
+      <h3>Digital Wallet Payments – WeChat Pay &amp; Alipay</h3>
+      <p>For businesses serving customers who prefer to pay using mobile wallets, we can help explore digital payment options such as WeChat Pay and Alipay, subject to provider availability and merchant eligibility.</p>
+      <p>These payment methods can be particularly relevant for businesses in hospitality, retail and tourism-related sectors that serve customers from different backgrounds.</p>
+      <p>KIM can help merchants understand the available options and the steps involved in applying for and setting up the service.</p>
+      
+    </article>
+    <article class="sv-card">
+      <p class="sv-num">03</p>
+      <h3>Cross-border Payment Solutions</h3>
+      <p>Businesses serving international customers may have payment requirements that differ from those of a domestic-only business.</p>
+      <p>KIM can help identify and introduce relevant cross-border payment options, depending on the merchant’s business model, target markets and provider availability.</p>
+      <p>We aim to help businesses understand the options available and connect with suitable payment providers where appropriate.</p>
+      
+    </article>
+    <article class="sv-card">
+      <p class="sv-num">04</p>
+      <h3>Merchant Application &amp; Setup Support</h3>
+      <p>Choosing a payment service is only one part of the process. Businesses may also need support with merchant applications, required business information, terminal arrangements and initial setup.</p>
+      <p>KIM helps guide merchants through the relevant steps and liaises with the appointed provider where appropriate.</p>
+      
+    </article>
+    </div>
+  </section>
+
+  <section class="sv-section">
+    <h2 class="sv-h2">Who We Support</h2>
+    <p class="sv-intro">Our payment solutions are relevant to a range of business sectors, including:</p>
+    <ul class="sv-pills">
+      <li>Restaurants, cafés and takeaways</li>
+      <li>Retail shops and supermarkets</li>
+      <li>Hospitality and leisure businesses</li>
+      <li>Businesses serving international customers</li>
+      <li>Small and medium-sized businesses</li>
+    </ul>
+  </section>
+
+  <section class="sv-section">
+    <h2 class="sv-h2">Selected Clients</h2>
+  <div class="sv-clients">
+    <div class="sv-logo"><img src="assets/clients/46661fc658.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/a2843a62e3.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/145b713e64.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/71e727bcd2.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/0ffc790c17.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/e7cd14422c.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/12942b82fa.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/c008a1a478.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/4e6f5b248b.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/61838fd7e7.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo dark"><img src="assets/clients/3500e643b1.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/d1544119b3.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/5234052215.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/13578fbc06.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/d1f3eccdde.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/fd79c823d3.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/97eaa59516.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/f8cbdad746.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/7b46f26044.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/34a3e4ab0f.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/b4b95aebe4.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/94a5639d56.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/9250042b0a.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/d39d77b922.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/dac3cc4bd1.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/21cc46143a.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/dd5ddbf958.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/9ec98978f6.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/e1b27db449.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/22eb6c03ea.png" alt="Client logo" loading="lazy"></div>
+    <div class="sv-logo"><img src="assets/clients/2a453a7bc8.png" alt="Client logo" loading="lazy"></div>
+  </div>
+  </section>
+
+  <section class="sv-cta">
+    <div>
+      <h2>Looking for the Right Payment Solution for Your Business?</h2>
+      <p>Whether you need card payment terminals, WeChat Pay and Alipay, cross-border payments or help with merchant applications, KIM can help you explore the options available. Get in touch to discuss the payment services that may suit your business.</p>
+    </div>
+    <a href="contact.html">Book a Consultation</a>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="ft-wrap">
+    <div class="ft-cols">
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="commercial-utilities.html">Commercial Utilities</a></li>
+          <li><a href="payment-solutions.html">Payment Solutions</a></li>
+          <li><a href="case-studies/business-consultancy.html">Business Consultancy</a></li>
+          <li><a href="case-studies/commercial-kitchen-equipment.html">Kitchen Equipment</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="community-sport.html">Community &amp; Sport</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="complaints.html">Complaints Procedure</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:info@kimltd.info">info@kimltd.info</a></li>
+          <li><a href="tel:+442030113023">020 3011 3023</a></li>
+          <li><a href="https://maps.google.com/maps?q=Business+Design+Centre,+52+Upper+St,+London+N1+0QH" target="_blank" rel="noopener">KIM LTD Business Design Centre<br>52 Upper St, London N1 0QH</a></li>
+          <li>Monday to Friday, 9am – 5pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-legal">
+      <span>Copyright © 2019–2026 KIM LTD. All rights reserved.</span>
+      <span>KIM &amp; Co Commercial Catering Strategy</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
